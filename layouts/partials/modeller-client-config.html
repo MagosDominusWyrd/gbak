@@ -1,0 +1,18 @@
+{{- $mode := partial "modeller-mode.html" . -}}
+{{- if in (slice "sandbox" "production") $mode -}}
+  {{- $s := index .Site.Params.modeller $mode -}}
+  {{- $platforms := dict -}}
+  {{- range $id, $p := .Site.Params.modeller.platforms -}}
+    {{- $platforms = merge $platforms (dict $id (dict "label" (printf "%s · %s" $p.title $p.architecture) "filename" $p.filename)) -}}
+  {{- end -}}
+  {{- $config := dict "mode" $mode "apiURL" $s.api_url "environment" $s.environment "storagePrefix" $s.storage_prefix "amount" $s.amount "offerVersion" $s.offer_version "eulaVersion" $s.eula_version "platforms" $platforms -}}
+  <script>
+    {{- if eq $mode "sandbox" }}
+    if (["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)) {
+      window.GBAKModellerConfig = Object.freeze({{ $config | jsonify | safeJS }});
+    }
+    {{- else }}
+    window.GBAKModellerConfig = Object.freeze({{ $config | jsonify | safeJS }});
+    {{- end }}
+  </script>
+{{- end -}}

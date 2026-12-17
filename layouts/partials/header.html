@@ -10,7 +10,17 @@
     <a href="{{ "sophia" | relURL }}">Sophia</a>
     <a href="{{ "articles" | relURL }}">Статьи</a>
     <a href="{{ "researches" | relURL }}">Исследования</a>
-    <a href="{{ "books" | relURL }}">Книги</a>
+    {{ if .Site.Params.navigation.show_books }}
+      <a href="{{ "books" | relURL }}">Книги</a>
+    {{ end }}
+    {{ $mode := partial "modeller-mode.html" . }}
+    {{ if or
+      (and (eq $mode "sandbox") .Site.Params.navigation.show_programs_sandbox)
+      (and (eq $mode "moderation") .Site.Params.navigation.show_programs_moderation)
+      (and (eq $mode "production") .Site.Params.navigation.show_programs_production)
+    }}
+      <a href="{{ "programs" | relURL }}">Программы</a>
+    {{ end }}
     <a href="{{ "about" | relURL }}">Об авторе</a>
   </nav>
 </header>

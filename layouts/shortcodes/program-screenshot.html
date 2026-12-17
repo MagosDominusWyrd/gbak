@@ -1,0 +1,13 @@
+<figure class="program-screenshot">
+
+  {{ if ge (len .Params) 2 }}
+    <img src="{{ .Get 1 }}" alt="{{ .Get 0 }}">
+  {{ else }}
+    <div class="program-screenshot-placeholder">
+      <span>Скриншот приложения</span>
+    </div>
+  {{ end }}
+
+  <figcaption>{{ .Get 0 }}</figcaption>
+
+</figure>

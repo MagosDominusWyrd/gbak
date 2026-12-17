@@ -15,3 +15,40 @@ disableKinds = ["taxonomy", "term"]
 canonifyURLs = false
 relativeURLs = false
 enableRobotsTXT = true
+# Navigation visibility and commerce modes.
+[params.navigation]
+  show_books = false
+  show_programs_sandbox = true
+  show_programs_moderation = false
+  show_programs_production = true
+
+[params.modeller]
+  local_mode = "production"
+  public_mode = "production"
+  price_label = "3 000 ₽"
+
+[params.modeller.sandbox]
+  api_url = "https://script.google.com/macros/s/AKfycbyzC7ghdTv5D2sl9_NNuKtg-7nujhrJ5x4FcBZaP9Q77IliAlmaky905rQwzAlX1wt2/exec"
+  environment = "sandbox"
+  storage_prefix = "gbak_bpmn_checkout_sandbox_v2:"
+  amount = 100
+  offer_version = "1.1"
+  eula_version = "1.1"
+
+[params.modeller.production]
+  api_url = "https://script.google.com/macros/s/AKfycbw-NQvAVbc4TgfhBcPS4r4lO-_ghugTGLF3S2L4JWauXhwkN4_AAcG_Xjslr4kC3JQbJQ/exec"
+  environment = "production"
+  storage_prefix = "gbak_bpmn_checkout_production_v2:"
+  amount = 3000
+  offer_version = "1.1"
+  eula_version = "1.1"
+
+[params.modeller.platforms.macos]
+  title = "macOS"
+  architecture = "Apple Silicon (ARM64)"
+  filename = "GBAK-BPMN-Modeller-macos-arm64-test.txt"
+
+[params.modeller.platforms.windows]
+  title = "Windows"
+  architecture = "x64"
+  filename = "GBAK-BPMN-Modeller-windows-x64-test.txt"

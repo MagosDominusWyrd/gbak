@@ -1,0 +1,10 @@
+{{- $mode := .Site.Params.modeller.public_mode -}}
+{{- if and hugo.IsServer (eq hugo.Environment "development") -}}
+  {{- $mode = .Site.Params.modeller.local_mode -}}
+{{- else if not (in (slice "moderation" "production") $mode) -}}
+  {{- errorf "Modeller: public_mode must be moderation or production" -}}
+{{- end -}}
+{{- if not (in (slice "sandbox" "moderation" "production") $mode) -}}
+  {{- errorf "Modeller: unsupported mode %v" $mode -}}
+{{- end -}}
+{{- return $mode -}}

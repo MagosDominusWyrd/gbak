@@ -1,0 +1,55 @@
+{{ define "main" }}
+
+<section class="page-section programs-page">
+
+  <h1>{{ .Title }}</h1>
+
+  {{ with .Params.summary }}
+    <p class="programs-description">{{ . }}</p>
+  {{ end }}
+
+  <div class="programs-list">
+
+    {{ range .RegularPages }}
+
+      <article class="program-item">
+
+        {{ $program := . }}
+
+        {{ with .Params.logo }}
+          {{ with $program.Resources.GetMatch . }}
+            <img
+              class="program-logo"
+              src="{{ .RelPermalink }}"
+              alt="Логотип {{ $program.Title }}"
+              width="100"
+              height="100"
+            >
+          {{ end }}
+        {{ end }}
+
+        <div class="program-info">
+
+          <h2 class="program-title">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </h2>
+
+          {{ with .Params.summary }}
+            <p class="program-description">{{ . }}</p>
+          {{ end }}
+
+          {{ with .Params.license }}
+            <p class="program-license">{{ . }}</p>
+          {{ end }}
+
+        </div>
+
+      </article>
+
+    {{ end }}
+
+  </div>
+
+</section>
+
+{{ end }}

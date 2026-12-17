@@ -1,0 +1,86 @@
+{{ if in (slice "sandbox" "production") (partial "modeller-mode.html" .Page) }}
+<div class="program-download" id="program-download">
+  <p>Для скачивания GBAK BPMN Modeller необходимо иметь действующий лицензионный ключ. Выберите версию программы для вашей операционной системы.</p>
+
+  <div class="download-platforms">
+
+    <button type="button" class="download-platform-card"
+            data-download-platform="macos" disabled>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.5 7.14-.57 1.5-1.31 2.99-2.55 4.07zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.57-2.33 4.5-3.74 4.25z"/>
+      </svg>
+      <strong>{{ .Page.Site.Params.modeller.platforms.macos.title }}</strong>
+      <span>{{ .Page.Site.Params.modeller.platforms.macos.architecture }}</span>
+    </button>
+
+    <button type="button" class="download-platform-card"
+            data-download-platform="windows" disabled>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="2" y="2" width="9" height="9"/>
+        <rect x="13" y="2" width="9" height="9"/>
+        <rect x="2" y="13" width="9" height="9"/>
+        <rect x="13" y="13" width="9" height="9"/>
+      </svg>
+      <strong>{{ .Page.Site.Params.modeller.platforms.windows.title }}</strong>
+      <span>{{ .Page.Site.Params.modeller.platforms.windows.architecture }}</span>
+    </button>
+
+  </div>
+
+  <dialog id="download-dialog" class="checkout-dialog"
+          aria-labelledby="download-title">
+
+    <button type="button" id="download-close"
+            class="checkout-close"
+            aria-label="Закрыть окно">&times;</button>
+
+    <h2 id="download-title">Скачивание программы</h2>
+
+    <p class="checkout-product">GBAK BPMN Modeller</p>
+    <p id="download-platform"></p>
+
+    <form id="download-form" method="post">
+
+      <label for="download-license-key">Лицензионный ключ</label>
+
+      <input type="text"
+             id="download-license-key"
+             placeholder="GBAK-..."
+             autocomplete="off"
+             autocapitalize="off"
+             spellcheck="false"
+             maxlength="64"
+             required>
+
+      <button type="submit"
+              id="download-submit"
+              class="checkout-primary-button"
+              disabled>
+        Скачать программу
+      </button>
+
+      <p id="download-status"
+         role="status"
+         aria-live="polite"></p>
+
+    </form>
+
+    <p class="checkout-note">
+  Если у вас нет лицензионного ключа или возникли проблемы с его использованием, напишите по адресу:
+  <a href="mailto:i.kartyushev@gbak.space">i.kartyushev@gbak.space</a>.
+    </p>
+
+  </dialog>
+
+  <noscript>
+    Для скачивания программы необходимо включить JavaScript.
+  </noscript>
+
+</div>
+
+<script src="{{ "js/program-download-core.js" | relURL }}" defer></script>
+<script src="{{ "js/program-download.js" | relURL }}" defer></script>
+
+{{ else }}
+<p>Скачивание программы пока недоступно.</p>
+{{ end }}

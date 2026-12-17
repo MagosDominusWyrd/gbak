@@ -1,0 +1,54 @@
+{{ $price := .Page.Site.Params.modeller.price_label }}
+{{ $mode := partial "modeller-mode.html" .Page }}
+{{ if in (slice "sandbox" "production") $mode }}
+<div class="program-checkout" id="checkout-v2" data-license-page="{{ "programs/bpmn-modeller/success/" | relURL }}">
+  <p>Бессрочная лицензия на одно устройство. Все выпускаемые обновления предоставляются бесплатно.</p>
+  <p class="checkout-price">{{ $price }}</p>
+  <p class="checkout-note">Единовременная оплата. Без подписки.</p>
+  {{ if eq $mode "sandbox" }}
+  <p class="checkout-note">Тестовый режим. Реальная покупка пока недоступна.</p>
+  {{ end }}
+  <button type="button" id="checkout-open" class="checkout-primary-button" disabled>Приобрести лицензию</button>
+  <p id="checkout-storage-message" role="status" aria-live="polite"></p>
+  <section id="checkout-orders" hidden aria-labelledby="checkout-orders-title">
+    <h3 id="checkout-orders-title">Ваши заказы</h3>
+    <p class="checkout-note">Доступ к этим заказам сохранен в этом браузере. Для получения ключа используйте тот же браузер и адрес сайта.</p>
+    <div id="checkout-order-list"></div>
+  </section>
+  <section id="checkout-delivery" class="checkout-delivery" hidden aria-labelledby="checkout-delivery-title">
+    <h3 id="checkout-delivery-title">Получение лицензии</h3>
+    <p id="checkout-delivery-status" role="status" aria-live="polite"></p>
+  </section>
+  <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="checkout-title">
+    <button type="button" id="checkout-close" class="checkout-close" aria-label="Закрыть окно">&times;</button>
+    <h2 id="checkout-title">Приобретение лицензии</h2>
+    <p class="checkout-product">{{ .Page.Title }}</p>
+    <p>Бессрочная лицензия на одно устройство.</p>
+    <p class="checkout-price">{{ $price }}</p>
+    <p class="checkout-note">Единовременная оплата. Без подписки.</p>
+    {{ if eq $mode "sandbox" }}
+    <p class="checkout-note">Тестовый режим. Сумма тестового платежа: {{ .Page.Site.Params.modeller.sandbox.amount }} ₽. Реальное списание денежных средств не производится.</p>
+    {{ end }}
+    <form id="program-checkout-form" method="post">
+      <p>После подтверждения оплаты лицензионный ключ будет доступен на сайте. Вернитесь на эту страницу в том же браузере, если не получили ключ сразу.</p>
+      <label class="checkout-agreement" for="checkout-agreement">
+        <input type="checkbox" id="checkout-agreement" name="agreement" required>
+        <span>Я ознакомился с условиями <a href="{{ "programs/bpmn-modeller/offer/" | relURL }}" target="_blank" rel="noopener noreferrer">публичной оферты</a> и <a href="{{ "programs/bpmn-modeller/eula/" | relURL }}" target="_blank" rel="noopener noreferrer">лицензионного соглашения</a> и принимаю их.</span>
+      </label>
+      <p class="checkout-note">Порядок обработки персональных данных описан в <a href="{{ "privacy/" | relURL }}" target="_blank" rel="noopener noreferrer">политике обработки персональных данных</a>.</p>
+      <button type="submit" id="checkout-button" class="checkout-primary-button" disabled>Перейти к оплате</button>
+      <p id="checkout-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+  <noscript>Для оформления заказа необходимо включить JavaScript.</noscript>
+</div>
+<script src="{{ "js/program-checkout-v2.js" | relURL }}" defer></script>
+
+{{ else }}
+<div class="program-checkout">
+  <p>Бессрочная лицензия на одно устройство. Все выпускаемые обновления предоставляются бесплатно.</p>
+  <p class="checkout-price">{{ $price }}</p>
+  <p class="checkout-note">Единовременная оплата. Без подписки.</p>
+  <p>Приобретение лицензии пока недоступно.</p>
+</div>
+{{ end }}

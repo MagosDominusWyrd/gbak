@@ -1,0 +1,37 @@
+{{ $description := .Params.seo_description | default .Params.summary }}
+
+{{ $schema := dict
+  "@context" "https://schema.org"
+  "@type" "SoftwareApplication"
+  "@id" (printf "%s#software" .Permalink)
+  "name" .Title
+  "description" $description
+  "url" .Permalink
+  "applicationCategory" "BusinessApplication"
+  "inLanguage" "ru"
+  "isAccessibleForFree" false
+}}
+
+{{ with .Params.logo }}
+  {{ with $.Resources.GetMatch . }}
+    {{ $schema = merge $schema (dict
+      "image" .Permalink
+    ) }}
+  {{ end }}
+{{ end }}
+
+{{ with .Params.operating_system }}
+  {{ $schema = merge $schema (dict
+    "operatingSystem" .
+  ) }}
+{{ end }}
+
+{{ with .Params.software_version }}
+  {{ $schema = merge $schema (dict
+    "softwareVersion" .
+  ) }}
+{{ end }}
+
+<script type="application/ld+json">
+{{ $schema | jsonify | safeJS }}
+</script>

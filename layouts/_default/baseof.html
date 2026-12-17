@@ -1,10 +1,52 @@
-
 <!DOCTYPE html>
 <html lang="ru">
+
+{{ $isProgram := and .IsPage (eq .Section "programs") }}
+
+{{ $pageTitle := .Title }}
+{{ $description := .Params.summary | default .Site.Params.description }}
+{{ $ogType := "website" }}
+{{ $ogImage := "img/og-default.jpg" | absURL }}
+{{ $ogImageWidth := 1200 }}
+{{ $ogImageHeight := 630 }}
+
+{{ if .IsPage }}
+  {{ $ogType = "article" }}
+{{ end }}
+
+{{ if $isProgram }}
+
+  {{ $ogType = "website" }}
+
+  {{ with .Params.subtitle }}
+    {{ $pageTitle = printf "%s: %s" $.Title . }}
+  {{ end }}
+
+  {{ with .Params.seo_title }}
+    {{ $pageTitle = . }}
+  {{ end }}
+
+  {{ with .Params.seo_description }}
+    {{ $description = . }}
+  {{ end }}
+
+  {{ $imageName := .Params.og_image | default .Params.logo }}
+
+  {{ with $imageName }}
+    {{ with $.Resources.GetMatch . }}
+      {{ $ogImage = .Permalink }}
+      {{ $ogImageWidth = .Width }}
+      {{ $ogImageHeight = .Height }}
+    {{ end }}
+  {{ end }}
+
+{{ end }}
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ if .Title }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+
+  <title>{{ if $pageTitle }}{{ $pageTitle }} | {{ end }}{{ .Site.Title }}</title>
 
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -13,23 +55,43 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
-  <meta name="description" content="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
-  <meta name="robots" content="index, follow">
 
-  <meta property="og:title" content="{{ .Title }}">
-  <meta property="og:description" content="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
-  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  {{ if or (eq .Section "programs") .Params.payment_page }}
+    <link rel="stylesheet" href="{{ "css/programs.css" | relURL }}">
+  {{ end }}
+
+  <meta name="description" content="{{ $description }}">
+  {{ if .Params.payment_page }}
+    <meta name="robots" content="noindex, follow">
+  {{ else }}
+    <meta name="robots" content="index, follow">
+  {{ end }}
+
+  <meta property="og:title" content="{{ $pageTitle }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:type" content="{{ $ogType }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:site_name" content="{{ .Site.Title }}">
+
   <link rel="canonical" href="{{ .Permalink }}">
 
-  <meta property="og:image" content="{{ "img/og-default.jpg" | absURL }}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="{{ $ogImage }}">
+  <meta property="og:image:width" content="{{ $ogImageWidth }}">
+  <meta property="og:image:height" content="{{ $ogImageHeight }}">
+
+  {{ if $isProgram }}
+    {{ partial "software-schema.html" . }}
+  {{ end }}
+
+  {{ if or (eq .RelPermalink ("programs/bpmn-modeller/" | relURL)) (eq .RelPermalink ("programs/bpmn-modeller/success/" | relURL)) }}
+    {{ partial "modeller-client-config.html" . }}
+  {{ end }}
+
 </head>
 
 <body>
   <div class="container">
+
     {{ partial "header.html" . }}
 
     <main>
@@ -37,6 +99,7 @@
     </main>
 
     {{ partial "footer.html" . }}
+
   </div>
 </body>
 </html>

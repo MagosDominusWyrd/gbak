@@ -1,3 +1,25 @@
+
+/* =========================
+   Подключение шрифтов
+========================= */
+
+@font-face {
+  font-family: 'Source Serif Pro';
+  src: url('../fonts/SourceSerifPro-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Serif Pro';
+  src: url('../fonts/SourceSerifPro-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
 /* =========================
    Базовая типографика
 ========================= */
@@ -123,16 +145,6 @@ h3 {
   line-height: 1.2;
 }
 
-.article-header {
-  margin-bottom: 40px;
-}
-
-.article-header h1 {
-  font-size: var(--font-article-title);
-  line-height: 1.2;
-  margin-bottom: 20px;
-}
-
 .article-summary {
   font-size: 20px;
   margin-bottom: 20px;
@@ -175,22 +187,6 @@ h3 {
   padding-left: 20px;
   border-left: 3px solid #111;
   font-style: italic;
-}
-
-.article-navigation {
-  margin-top: 80px;
-  display: flex;
-  justify-content: space-between;
-  font-size: 16px;
-}
-
-.article-navigation a {
-  text-decoration: none;
-  color: #111;
-}
-
-.article-navigation a:hover {
-  opacity: 0.7;
 }
 
 /* =========================
@@ -265,44 +261,6 @@ footer {
 }
 
 /* =========================
-   Новости
-========================= */
-
-.news-page {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-.news-page h1 {
-  margin-bottom: 40px;
-}
-
-.news-list {
-  margin: 0;
-  padding: 0;
-}
-
-.news-item {
-  margin-bottom: 20px;
-}
-
-.news-date {
-  font-size: 14px;
-  opacity: 0.6;
-  margin: 0 0 2px 0; /* всего 2px */
-}
-
-.news-text {
-  font-size: 18px;
-  margin: 0;
-}
-
-.news-text p {
-  margin: 0;
-}
-
-/* =========================
    Статичные страницы (About и др.)
 ========================= */
 
@@ -322,19 +280,6 @@ footer {
 
 .page-content h2 {
   margin-top: var(--section-gap);
-}
-
-#search-results {
-  margin-top: 30px;
-}
-
-.search-item {
-  margin-bottom: 20px;
-}
-
-.search-item h4 {
-  font-size: 20px;
-  margin-bottom: 5px;
 }
 
 /* =========================
@@ -447,11 +392,6 @@ footer {
   margin-bottom: 12px;
 }
 
-.about-structure {
-  margin-top: 30px;
-  margin-bottom: 18px;
-}
-
 /* =========================
    Унификация заголовков разделов
 ========================= */
@@ -542,8 +482,7 @@ main {
 .latest-article,
 .articles-page,
 .books-page,
-.page-section,
-.news-page {
+.page-section {
   box-sizing: border-box;
   width: 100%;
 }
@@ -600,8 +539,7 @@ footer {
     width: 100%;
   }
 
-  .article > h1,
-  .article-header h1 {
+  .article > h1 {
     font-size: var(--font-page-title);
   }
 
@@ -699,43 +637,47 @@ footer {
   }
 }
 
-/* Article tables: classic grid without zebra striping */
+/* Article and program tables: classic grid without zebra striping */
 
-.article-content table {
+.article-content table,
+.program-content table {
   border-collapse: collapse;
   width: 100%;
   margin: 40px 0;
   font-size: 16px;
+  table-layout: fixed;
 }
 
 .article-content th,
-.article-content td {
+.article-content td,
+.program-content th,
+.program-content td {
   border: 1px solid #d8d8d8;
   padding: 12px 14px;
   vertical-align: top;
+  text-align: left;
 }
 
-.article-content th {
+.article-content th,
+.program-content th {
   background: transparent;
   font-weight: 600;
 }
 
-.article-content tr:nth-child(even) {
+.article-content tr:nth-child(even),
+.program-content tr:nth-child(even) {
   background: transparent;
 }
 
-.article-content th:first-child {
+.article-content th:first-child,
+.program-content th:first-child {
   text-align: left;
 }
 
-.article-content th:not(:first-child) {
+.article-content th:not(:first-child),
+.program-content th:not(:first-child) {
   text-align: center;
 }
-
-.article-content table {
-  table-layout: fixed;
-}
-
 
 /* Поддержка проекта */
 
@@ -787,4 +729,24 @@ footer {
     margin-top: 48px;
     padding-top: 24px;
   }
+}
+
+/* =========================
+   Sticky footer
+========================= */
+
+body > .container {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+body > .container > main {
+  flex: 1 0 auto;
+}
+
+body > .container > .site-header,
+body > .container > .site-footer {
+  flex-shrink: 0;
 }

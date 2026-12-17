@@ -1,0 +1,109 @@
+{{ if in (slice "sandbox" "production") (partial "modeller-mode.html" .Page) }}
+<div id="payment-success">
+
+  <p id="payment-status" role="status" aria-live="polite">
+    Проверяем состояние заказа...
+  </p>
+
+  <button type="button"
+          id="payment-retry"
+          class="checkout-primary-button"
+          hidden>
+    Проверить состояние заказа
+  </button>
+
+  <section id="payment-license" hidden>
+
+    <h2>GBAK BPMN Modeller</h2>
+
+    <p id="payment-invoice"></p>
+
+    <p><strong>Лицензионный ключ</strong></p>
+
+    <p id="payment-key" class="checkout-key"></p>
+
+    <div class="checkout-order-actions">
+
+      <button type="button"
+              id="payment-copy"
+              class="checkout-primary-button">
+        Копировать ключ
+      </button>
+
+      <button type="button"
+              id="payment-save"
+              class="checkout-primary-button">
+        Сохранить сведения о лицензии
+      </button>
+
+    </div>
+
+    <p id="payment-copy-status" role="status" aria-live="polite"></p>
+
+    <p>Сохраните лицензионный ключ в надежном месте. Он потребуется для активации программы и ее повторного скачивания.</p>
+
+    <h2>Скачать программу</h2>
+
+    <p>Выберите версию программы для вашей операционной системы.</p>
+
+    <div class="download-platforms">
+
+      <button type="button"
+              class="download-platform-card"
+              data-payment-platform="macos">
+
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.5 7.14-.57 1.5-1.31 2.99-2.55 4.07zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.57-2.33 4.5-3.74 4.25z"/>
+        </svg>
+
+        <strong>{{ .Page.Site.Params.modeller.platforms.macos.title }}</strong>
+        <span>{{ .Page.Site.Params.modeller.platforms.macos.architecture }}</span>
+
+      </button>
+
+      <button type="button"
+              class="download-platform-card"
+              data-payment-platform="windows">
+
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="2" y="2" width="9" height="9"/>
+          <rect x="13" y="2" width="9" height="9"/>
+          <rect x="2" y="13" width="9" height="9"/>
+          <rect x="13" y="13" width="9" height="9"/>
+        </svg>
+
+        <strong>{{ .Page.Site.Params.modeller.platforms.windows.title }}</strong>
+        <span>{{ .Page.Site.Params.modeller.platforms.windows.architecture }}</span>
+
+      </button>
+
+    </div>
+
+    <p id="payment-download-status" role="status" aria-live="polite"></p>
+
+  </section>
+
+  <p>Если возникли проблемы с получением лицензионного ключа или скачиванием программы, напишите по адресу:
+    <a href="mailto:i.kartyushev@gbak.space">i.kartyushev@gbak.space</a>.
+  </p>
+
+  <p>
+    <a href="{{ "programs/bpmn-modeller/" | relURL }}"
+       class="payment-return-button">
+      Вернуться на страницу GBAK BPMN Modeller
+    </a>
+  </p>
+
+  <noscript>
+    Для получения лицензионного ключа необходимо включить JavaScript.
+  </noscript>
+
+</div>
+
+<script src="{{ "js/program-download-core.js" | relURL }}" defer></script>
+<script src="{{ "js/program-payment-success.js" | relURL }}" defer></script>
+
+{{ else }}
+<p>Получение лицензии пока недоступно.</p>
+<p><a href="{{ "programs/bpmn-modeller/" | relURL }}" class="payment-return-button">Вернуться на страницу GBAK BPMN Modeller</a></p>
+{{ end }}
