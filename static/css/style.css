@@ -250,6 +250,15 @@ footer {
   display: block;
 }
 
+/* Изображения на статических страницах */
+
+.page-content img {
+  max-width: 100%;
+  height: auto;
+  margin: 24px auto;
+  display: block;
+}
+
 .article-content figure {
   margin: 40px 0;
 }
