@@ -22,6 +22,16 @@
 
   </div>
 
+  {{ if eq .Section "articles" }}
+    <p class="section-return">
+      <a href="{{ "articles/" | relURL }}">← Все статьи</a>
+    </p>
+  {{ else if eq .Section "researches" }}
+    <p class="section-return">
+      <a href="{{ "researches/" | relURL }}">← Все исследования</a>
+    </p>
+  {{ end }}
+
   {{ if eq .Section "researches" }}
     <a
       class="research-toc-return"

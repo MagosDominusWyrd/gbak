@@ -20,7 +20,7 @@ draft: false
 
 >Integration Requirements — это требования, определяющие, каким образом информационная система взаимодействует с другими системами, сервисами, приложениями или внешними источниками данных.
 
-Если функциональные требования отвечают на вопрос:
+Если [функциональные требования](https://gbak.space/articles/fr-nfr-article/) отвечают на вопрос:
 
 *«Что должна делать система?»*
 
@@ -60,7 +60,7 @@ draft: false
 
 [Data Model](https://gbak.space/articles/data-model/) определяет структуру передаваемых данных.
 
-Data Dictionary описывает значение каждого атрибута и правила его использования.
+[Data Dictionary](https://gbak.space/articles/bt-data-dictionary/) описывает значение каждого атрибута и правила его использования.
 
 [SRS](https://gbak.space/articles/system-requirements-specification/) определяет реакцию системы на полученные данные.
 

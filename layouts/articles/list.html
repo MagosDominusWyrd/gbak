@@ -3,15 +3,10 @@
 <section class="articles-page">
 
   <header class="articles-header">
-    <h1>Статьи</h1>
-
-    <p class="articles-description">
-      Экспертные публикации по процессному подходу,
-      операционной эффективности и бизнес-анализу.
-    </p>
+    <h1>{{ .Title }}</h1>
   </header>
 
-  {{/* Собираем все уникальные категории */}}
+  {{/* Собираем все уникальные теги */}}
 
 {{ $categories := slice }}
 {{ range (where .Site.RegularPages "Section" "articles") }}
@@ -39,7 +34,7 @@
         type="button"
         aria-expanded="false"
     >
-        Все категории
+        Все теги
     </button>
 
     <div class="category-filter-dropdown" id="categoryFilterDropdown" hidden>
@@ -50,7 +45,7 @@
                 value="all"
                 checked
             >
-            <span>Все</span>
+            <span>Все теги</span>
         </label>
 
         {{ range $categories }}
@@ -71,7 +66,7 @@
     {{ $articles := where .Site.RegularPages "Section" "articles" }}
 
     {{ range $articles.ByDate.Reverse }}
-      {{ $searchText := printf "%s %s %s %s %s" .Title (or .Params.annotation "") (or .Params.author "") (.Date.Format "02.01.2006") .Plain }}
+      {{ $searchText := printf "%s %s %s %s" .Title (or .Params.author "") (.Date.Format "02.01.2006") .Plain }}
 
       <article
         class="article-item"
@@ -100,11 +95,11 @@
 
   <p class="articles-empty" id="articlesEmpty" hidden>
   По вашему запросу статьи не найдены.
-  Попробуйте изменить текст поиска или выбрать другие категории.
+  Попробуйте изменить текст поиска или выбрать другие теги.
   </p>
 
 </section>
 
-<script src="/js/search.js"></script>
+<script src="/js/search.js?v=c59dec6fd4b6"></script>
 
 {{ end }}

@@ -305,10 +305,6 @@ footer {
   margin-bottom: 16px;
 }
 
-.articles-description {
-  margin-bottom: 16px;
-}
-
 .articles-search {
   margin-bottom: 12px;
 }
@@ -758,4 +754,23 @@ body > .container > main {
 body > .container > .site-header,
 body > .container > .site-footer {
   flex-shrink: 0;
+}
+
+/* Возвращение к списку материалов */
+
+.section-return {
+  margin-top: 3rem;
+  margin-bottom: 0;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.section-return a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.section-return a:hover,
+.section-return a:focus-visible {
+  text-decoration: underline;
 }

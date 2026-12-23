@@ -8,11 +8,46 @@ document.addEventListener("DOMContentLoaded", () => {
   const categoryFilterDropdown = document.getElementById("categoryFilterDropdown");
   const categoryAll = document.getElementById("categoryAll");
 
+  if (
+    !input ||
+    items.length === 0 ||
+    !categoryFilter ||
+    !categoryFilterButton ||
+    !categoryFilterDropdown ||
+    !categoryAll
+  ) {
+    return;
+  }
+
+  // Прежние названия в статьях и сохраненных ссылках по-прежнему работают.
+  const tagAliases = new Map([
+    ["Профессия BA", "Профессия бизнес-аналитика"],
+    ["Принципы GBAK", "Философия GBAK"],
+    ["ИИ", "Искусственный интеллект"]
+  ]);
+  const tagName = value => tagAliases.get(value) || value;
+
   const categoryOptions = Array.from(
-  categoryFilterDropdown.querySelectorAll(".category-filter-option")
+    categoryFilterDropdown.querySelectorAll(".category-filter-option")
   ).filter(option => option.querySelector(".category-checkbox"));
 
+  // Если в статьях встречаются оба написания, показываем один тег.
+  const seenTags = new Set();
   categoryOptions
+    .filter(option => {
+      const checkbox = option.querySelector(".category-checkbox");
+      const name = tagName(checkbox.value);
+      if (seenTags.has(name)) {
+        option.remove();
+        return false;
+      }
+      seenTags.add(name);
+      if (checkbox.value !== name) {
+        checkbox.value = name;
+        option.querySelector("span").textContent = name;
+      }
+      return true;
+    })
     .sort((firstOption, secondOption) => {
       const firstCategory =
         firstOption.querySelector(".category-checkbox").value;
@@ -32,17 +67,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".category-checkbox")
   );
 
-  if (
-    !input ||
-    items.length === 0 ||
-    !categoryFilter ||
-    !categoryFilterButton ||
-    !categoryFilterDropdown ||
-    !categoryAll
-  ) {
-    return;
-  }
-
   const getSelectedCategories = () => {
     return categoryCheckboxes
       .filter(checkbox => checkbox.checked)
@@ -53,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const selectedCategories = getSelectedCategories();
 
     if (selectedCategories.length === 0) {
-      categoryFilterButton.textContent = "Все категории";
+      categoryFilterButton.textContent = "Все теги";
       return;
     }
 
@@ -66,26 +90,39 @@ document.addEventListener("DOMContentLoaded", () => {
       `Выбрано: ${selectedCategories.length}`;
   };
 
-  const applyFilter = () => {
-    const query = input.value.trim().toLowerCase();
-    const selectedCategories = getSelectedCategories();
+  // Одинаковая обработка текста публикации и поискового запроса.
+  const normalizeSearch = (text) =>
+    text.toLowerCase()
+      .replace(/[\s\u2010\u2011-]+/g, " ")
+      .trim();
 
+  // Берем аннотацию из того же абзаца, который видит читатель.
+  const searchIndex = new Map(
+    items.map(item => {
+      const summary = item.querySelector(".article-summary");
+      return [item, {
+        text: normalizeSearch(item.getAttribute("data-search") || ""),
+        summary: normalizeSearch(summary ? summary.textContent : "")
+      }];
+    })
+  );
+
+  const applyFilter = () => {
+    const query = normalizeSearch(input.value);
+    const selectedCategories = getSelectedCategories();
     let visibleItems = 0;
 
     items.forEach(item => {
-      const searchText = (
-        item.getAttribute("data-search") || ""
-      ).toLowerCase();
+      const entry = searchIndex.get(item);
+      const matchesText =
+        entry.text.includes(query) || entry.summary.includes(query);
 
       const articleCategories = (
         item.getAttribute("data-categories") || ""
       )
         .split("|")
-        .map(category => category.trim())
+        .map(category => tagName(category.trim()))
         .filter(Boolean);
-
-      const matchesText =
-        query.length === 0 || searchText.includes(query);
 
       const matchesCategory =
         selectedCategories.length === 0 ||
@@ -134,7 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     input.value = params.get("q") || "";
 
-    const categoriesFromUrl = params.getAll("category");
+    const categoriesFromUrl = params.getAll("category").map(tagName);
 
     categoryCheckboxes.forEach(checkbox => {
       checkbox.checked = categoriesFromUrl.includes(checkbox.value);
