@@ -4,7 +4,7 @@
 
   <h1>{{ .Title }}</h1>
 
-  {{ with .Params.summary }}
+  {{ with .RawSummary }}
     <p class="programs-description">{{ . }}</p>
   {{ end }}
 
@@ -34,7 +34,7 @@
             <a href="{{ .RelPermalink }}">{{ .Title }}</a>
           </h2>
 
-          {{ with .Params.summary }}
+          {{ with .RawSummary }}
             <p class="program-description">{{ . }}</p>
           {{ end }}
 

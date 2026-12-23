@@ -4,7 +4,7 @@
 {{ $isProgram := and .IsPage (eq .Section "programs") }}
 
 {{ $pageTitle := .Title }}
-{{ $description := .Params.summary | default .Site.Params.description }}
+{{ $description := .RawSummary | default .Site.Params.description }}
 {{ $ogType := "website" }}
 {{ $ogImage := "img/og-default.jpg" | absURL }}
 {{ $ogImageWidth := 1200 }}

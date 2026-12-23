@@ -1,4 +1,4 @@
-{{ $description := .Params.seo_description | default .Params.summary }}
+{{ $description := .Params.seo_description | default .RawSummary }}
 
 {{ $schema := dict
   "@context" "https://schema.org"

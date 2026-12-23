@@ -1,5 +1,5 @@
 baseURL = "https://gbak.space/"
-languageCode = "ru"
+locale = "ru"
 title = "GBAK"
 disableKinds = ["taxonomy", "term"]
 
