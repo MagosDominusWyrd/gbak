@@ -6,7 +6,7 @@
 {{ $pageTitle := .Title }}
 {{ $description := .RawSummary | default .Site.Params.description }}
 {{ $ogType := "website" }}
-{{ $ogImage := "img/og-default.jpg" | absURL }}
+{{ $ogImage := "img/og-gbak.png" | absURL }}
 {{ $ogImageWidth := 1200 }}
 {{ $ogImageHeight := 630 }}
 
@@ -22,14 +22,6 @@
     {{ $pageTitle = printf "%s: %s" $.Title . }}
   {{ end }}
 
-  {{ with .Params.seo_title }}
-    {{ $pageTitle = . }}
-  {{ end }}
-
-  {{ with .Params.seo_description }}
-    {{ $description = . }}
-  {{ end }}
-
   {{ $imageName := .Params.og_image | default .Params.logo }}
 
   {{ with $imageName }}
@@ -40,6 +32,26 @@
     {{ end }}
   {{ end }}
 
+{{ else if and .IsPage (eq .Section "books") }}
+
+  {{ with .Params.og_image | default .Params.cover }}
+    {{ with or ($.Resources.GetMatch .) (resources.Get .) }}
+      {{ if in (slice "image/jpeg" "image/png" "image/webp") .MediaType.Type }}
+        {{ $ogImage = .Permalink }}
+        {{ $ogImageWidth = .Width }}
+        {{ $ogImageHeight = .Height }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+{{ end }}
+
+{{ with .Params.seo_title }}
+  {{ $pageTitle = . }}
+{{ end }}
+
+{{ with .Params.seo_description }}
+  {{ $description = . }}
 {{ end }}
 
 <head>
@@ -81,6 +93,12 @@
 
   {{ if $isProgram }}
     {{ partial "software-schema.html" . }}
+  {{ else if and (not .Draft) (or
+      .IsHome
+      (and .IsSection (in (slice "/about" "/sophia") .Path))
+      (and .IsPage (in (slice "articles" "researches") .Section))
+    ) }}
+    {{ partial "author-schema.html" . }}
   {{ end }}
 
   {{ if or (eq .RelPermalink ("programs/bpmn-modeller/" | relURL)) (eq .RelPermalink ("programs/bpmn-modeller/success/" | relURL)) }}

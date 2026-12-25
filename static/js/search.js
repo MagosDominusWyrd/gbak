@@ -96,11 +96,13 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/[\s\u2010\u2011-]+/g, " ")
       .trim();
 
-  // Берем аннотацию из того же абзаца, который видит читатель.
+  // Заголовок нужен для порядка выдачи. Условия поиска остаются прежними.
   const searchIndex = new Map(
     items.map(item => {
+      const title = item.querySelector(".article-title");
       const summary = item.querySelector(".article-summary");
       return [item, {
+        title: normalizeSearch(title ? title.textContent : ""),
         text: normalizeSearch(item.getAttribute("data-search") || ""),
         summary: normalizeSearch(summary ? summary.textContent : "")
       }];
@@ -110,8 +112,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const applyFilter = () => {
     const query = normalizeSearch(input.value);
     const selectedCategories = getSelectedCategories();
+    const titleMatches = [];
+    const remaining = [];
     let visibleItems = 0;
 
+    // items всегда хранит исходный порядок публикаций от новых к старым.
     items.forEach(item => {
       const entry = searchIndex.get(item);
       const matchesText =
@@ -134,10 +139,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
       item.style.display = isVisible ? "" : "none";
 
+      if (isVisible && query && entry.title.includes(query)) {
+        titleMatches.push(item);
+      } else {
+        remaining.push(item);
+      }
+
       if (isVisible) {
         visibleItems += 1;
       }
     });
+
+    const list = items[0].parentElement;
+    const ordered = titleMatches.concat(remaining);
+    if (ordered.some((item, index) => list.children[index] !== item)) {
+      list.append(...ordered);
+    }
 
     if (emptyMessage) {
       emptyMessage.hidden = visibleItems !== 0;

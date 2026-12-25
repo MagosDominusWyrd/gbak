@@ -1,0 +1,70 @@
+{{- /* У сайта, страницы автора и публикаций общие идентификаторы сайта и автора. */ -}}
+{{- $homeURL := .Site.Home.Permalink -}}
+{{- $profileURL := (.Site.GetPage "/about").Permalink -}}
+{{- $siteRef := dict "@id" (printf "%s#website" $homeURL) -}}
+{{- $personRef := dict
+  "@type" "Person"
+  "@id" (printf "%s#author" $profileURL)
+  "url" $profileURL
+-}}
+{{- $authorName := "Иван Картюшев" -}}
+{{- $person := merge $personRef (dict "name" $authorName) -}}
+{{- $entity := dict -}}
+
+{{- if .IsHome -}}
+  {{- $entity = merge $siteRef (dict
+    "@type" "WebSite"
+    "url" $homeURL
+    "name" .Site.Title
+    "author" $person
+  ) -}}
+{{- else if and .IsSection (eq .Section "about") -}}
+  {{- $entity = dict
+    "@type" "ProfilePage"
+    "@id" (printf "%s#profile" .Permalink)
+    "url" .Permalink
+    "name" .Title
+    "isPartOf" $siteRef
+    "mainEntity" (merge $person (dict "jobTitle" "Бизнес-аналитик"))
+  -}}
+{{- else if and .IsSection (eq .Path "/sophia") -}}
+  {{- /* Описываем модель. Ссылка на лицензию не зависит от версии файла. */ -}}
+  {{- $entity = dict
+    "@type" "CreativeWork"
+    "@id" (printf "%s#model" .Permalink)
+    "name" .Title
+    "url" .Permalink
+    "mainEntityOfPage" .Permalink
+    "isPartOf" $siteRef
+    "author" $personRef
+    "isAccessibleForFree" true
+  -}}
+  {{- with .Params.seo_description -}}
+    {{- $entity = merge $entity (dict "description" .) -}}
+  {{- end -}}
+  {{- with .Site.GetPage "/sophia/license-agreement" -}}
+    {{- $entity = merge $entity (dict "license" .Permalink) -}}
+  {{- end -}}
+{{- else if and .IsPage (in (slice "articles" "researches") .Section) -}}
+  {{- $isResearch := eq .Section "researches" -}}
+  {{- $entity = dict
+    "@type" (cond $isResearch "Report" "Article")
+    "@id" (printf "%s#%s" .Permalink (cond $isResearch "report" "article"))
+    "url" .Permalink
+    "headline" .Title
+    "mainEntityOfPage" .Permalink
+    "isPartOf" $siteRef
+  -}}
+  {{- if $isResearch -}}
+    {{- $entity = merge $entity (dict "name" .Title "isAccessibleForFree" true) -}}
+  {{- end -}}
+  {{- /* Ссылаемся на страницу «Об авторе». Имя и профессия указаны в профиле. */ -}}
+  {{- if eq .Params.author $authorName -}}
+    {{- $entity = merge $entity (dict "author" $personRef) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with $entity -}}
+  {{- $schema := merge . (dict "@context" "https://schema.org" "inLanguage" "ru") -}}
+  <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- end -}}

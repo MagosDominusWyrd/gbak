@@ -3,6 +3,20 @@ locale = "ru"
 title = "GBAK"
 disableKinds = ["taxonomy", "term"]
 
+# Временно исключаем раздел книг до выхода новой редакции.
+ignoreFiles = ['(^|/)content/books/']
+
+# RSS остается только у разделов статей и исследований.
+[outputs]
+  home = ["HTML"]
+  section = ["HTML"]
+
+[[cascade]]
+  outputs = ["HTML", "RSS"]
+  [cascade.target]
+    kind = "section"
+    path = "/{articles,researches}"
+
 [pagination]
   pagerSize = 8
 
