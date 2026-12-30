@@ -1,12 +1,16 @@
 {{ define "main" }}
 
+{{ $content := .Content }}
+{{ $toc := .TableOfContents }}
+{{ $showTOC := and (or (eq .Section "articles") (eq .Section "researches")) (in (string $toc) "<li>") }}
+
 <article class="article">
 
   <h1>{{ .Title }}</h1>
 
   <div class="article-content">
 
-    {{ if eq .Section "researches" }}
+    {{ if $showTOC }}
       <section
         class="research-toc"
         id="research-toc"
@@ -14,11 +18,11 @@
       >
         <h2 id="research-toc-title">Содержание</h2>
 
-        {{ .TableOfContents }}
+        {{ $toc }}
       </section>
     {{ end }}
 
-    {{ .Content }}
+    {{ $content }}
 
   </div>
 
@@ -32,7 +36,7 @@
     </p>
   {{ end }}
 
-  {{ if eq .Section "researches" }}
+  {{ if $showTOC }}
     <a
       class="research-toc-return"
       href="#research-toc"
